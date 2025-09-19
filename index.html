@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicTime - Report an Issue</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Apply the Inter font family as the default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom style for the success modal backdrop */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Main container for the app screen -->
+    <div class="max-w-md mx-auto bg-gray-100 min-h-screen flex flex-col p-4 pb-28">
+
+        <!-- Header Section -->
+        <header class="flex items-center space-x-4 mb-6">
+            <button class="p-2 rounded-full hover:bg-gray-200 transition-colors">
+                <!-- Back arrow SVG icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <h1 class="text-2xl font-bold text-gray-800">Report an issue</h1>
+        </header>
+
+        <!-- Main Form Content -->
+        <form id="issueForm" class="space-y-6">
+            
+            <!-- Card 1: Media Upload -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm">
+                <div class="flex justify-center items-center mb-6">
+                    <!-- Camera Icon Area -->
+                    <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Stepper Component -->
+                <div class="bg-gray-100 rounded-full p-2 flex items-center justify-between text-sm">
+                    <button type="button" class="p-2 text-gray-400 hover:text-gray-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    
+                    <div class="flex items-center space-x-2 text-gray-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14" /></svg>
+                        <span>Photo</span>
+                    </div>
+
+                    <div class="flex items-center space-x-2 text-red-500 font-semibold">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                        <span>Location</span>
+                    </div>
+
+                    <button type="button" class="p-2 text-gray-400 hover:text-gray-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Location & Notes -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm space-y-4">
+                <h2 class="text-lg font-semibold text-gray-800">Pin location</h2>
+                <div id="addNoteContainer">
+                    <p class="text-gray-500">Add a note about the issue</p>
+                    <button type="button" id="addNoteButton" class="text-blue-600 font-semibold mt-1">Add note</button>
+                </div>
+                <div id="noteInputContainer" class="hidden">
+                     <label for="issueNote" class="text-gray-600 font-medium">Your Note</label>
+                     <textarea id="issueNote" name="issueNote" rows="4" class="w-full mt-2 p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="e.g., The pothole is near the corner of the main street..."></textarea>
+                </div>
+            </div>
+        </form>
+
+    </div>
+
+    <!-- Fixed Submit Button at the bottom -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-gray-100 max-w-md mx-auto">
+        <button type="submit" form="issueForm" class="w-full bg-blue-600 text-white font-bold py-4 px-4 rounded-2xl shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-300 transform hover:scale-105">
+            Submit
+        </button>
+    </div>
+
+    <!-- Success Modal (Hidden by default) -->
+    <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 text-center max-w-sm w-full transform transition-all scale-95 opacity-0" id="modalContent">
+            <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-100 mb-6">
+                <!-- Checkmark SVG Icon -->
+                <svg class="h-12 w-12 text-green-600" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Report Submitted!</h3>
+            <p class="text-gray-600 mb-6">Your report has been submitted successfully. Thank you for helping improve your community!</p>
+            <button id="closeModalButton" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-transform hover:scale-105">
+                Done
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Get DOM Elements ---
+        const addNoteButton = document.getElementById('addNoteButton');
+        const addNoteContainer = document.getElementById('addNoteContainer');
+        const noteInputContainer = document.getElementById('noteInputContainer');
+        const issueNoteTextarea = document.getElementById('issueNote');
+        
+        const issueForm = document.getElementById('issueForm');
+        const successModal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalButton = document.getElementById('closeModalButton');
+
+        // --- Event Listeners ---
+
+        // 1. Show the textarea when "Add note" is clicked
+        addNoteButton.addEventListener('click', () => {
+            addNoteContainer.classList.add('hidden');
+            noteInputContainer.classList.remove('hidden');
+            issueNoteTextarea.focus();
+        });
+
+        // 2. Handle form submission
+        issueForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent the form from actually submitting
+            
+            // In a real app, you would send the form data to a server here.
+            // For this demo, we'll just show the success modal.
+            
+            showSuccessModal();
+        });
+
+        // 3. Close the modal
+        closeModalButton.addEventListener('click', hideSuccessModal);
+        successModal.addEventListener('click', (e) => {
+            // Close modal if user clicks on the backdrop
+            if (e.target === successModal) {
+                hideSuccessModal();
+            }
+        });
+
+
+        // --- Functions ---
+        
+        function showSuccessModal() {
+            successModal.classList.remove('hidden');
+            // Animate the modal into view
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 50); // Small delay to allow CSS transitions to work
+        }
+
+        function hideSuccessModal() {
+            modalContent.classList.add('scale-95', 'opacity-0');
+             setTimeout(() => {
+                successModal.classList.add('hidden');
+                // Reset form for next submission
+                issueForm.reset();
+                addNoteContainer.classList.remove('hidden');
+                noteInputContainer.classList.add('hidden');
+             }, 300); // Match transition duration
+        }
+
+    </script>
+</body>
+</html>
